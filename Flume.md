@@ -6,6 +6,22 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/flume-ng-1.5.0-cdh5.3.2/
 
 # General
 
+3 components need to be defined:
+
+1. source
+2. sink
+3. channel
+
+## Source
+
+### Types
+#### syslog
+#### avro
+#### netcat
+#### exec
+#### spooldir
+#### http
+
 
 # 1. Ingest real-time and near-real time streaming data
 
