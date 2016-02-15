@@ -1,4 +1,4 @@
-# Goals:
+# Exam goals
 1. Ingest real-time and near-real time streaming data into HDFS using Flume
 
 # Documentation:
