@@ -24,7 +24,7 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
         --username dbuser \
         --password passwd
 
-# 1. Import data from a MySQL database into HDFS
+# 1. Import data from a MySQL database
 
 ## Import all tables:
 
@@ -64,9 +64,9 @@ Import only new records based on the value of the last record in a specified col
 
     --where "prefix='+41'"
 
-# Export data to a MySQL database from HDFS
+# 2. Export data to a MySQL database
 
-# Change the delimiter and file format of data during import
+# 3. Change the delimiter and file format of data during import
 
 ## Delimiter
 
