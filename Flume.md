@@ -86,12 +86,12 @@ Additional properties:
     myAgent.sinks.mySink.path = /data/logs
     myAgent.sinks.mySink.channels = myChannel
 
-Save this in a file. For example: example.config
+Save this in a file. For example: myAgent.conf
 
-## Start agent
+## Start the agent
 
     $ flume-ng agent \
         --conf /etc/flume-ng/conf \
-        --conf-file ./example.conf \
+        --conf-file ./myAgent.conf \
         --name myAgent \
         -Dflume.root.logger=INFO,console
