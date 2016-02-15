@@ -66,6 +66,12 @@ Import only new records based on the value of the last record in a specified col
 
 # 2. Export data to a MySQL database
 
+    $ sqoop export \
+        --table bar \
+        --export-dir /bar/hdfs/data/location \
+        --connect jdbc:mysql://dbhost/foo \
+        --username dbuser --password passwd
+
 # 3. Change the delimiter and file format of data during import
 
 ## Delimiter
@@ -74,19 +80,19 @@ Import only new records based on the value of the last record in a specified col
 
 ## File format
 
-### Imports data to Avro data files:
+#### Imports data to Avro data files:
 
     --as-avrodatafile
 
-### Imports data to Parquet files:
+#### Imports data to Parquet files:
 
     --as-parquetfile
 
-### Imports data to SequenceFiles:
+#### Imports data to SequenceFiles:
 
     --as-sequencefile
 
-### Imports data as plain text (default):
+#### Imports data as plain text (default):
 
     --as-textfile
 
