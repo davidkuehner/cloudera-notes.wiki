@@ -6,7 +6,9 @@
 
 ### [Flume](Flume)
 - Ingest real-time and near-real time (NRT) streaming data into HDFS using Flume
+
 ### [HDFS commands](HDFS commands)
 - Load data into and out of HDFS using the Hadoop File System (FS) commands
+
 # Transform, Stage, Store
 # Data analysis
