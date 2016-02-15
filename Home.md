@@ -1,4 +1,5 @@
 # Data Ingest
+The skills to transfer data between external systems and your cluster. This includes the following:
 ### [Sqoop](Sqoop)
 - Import data from a MySQL database into HDFS using Sqoop
 - Export data to a MySQL database from HDFS using Sqoop
@@ -12,3 +13,5 @@
 
 # Transform, Stage, Store
 # Data analysis
+
+Source : https://www.cloudera.com/training/certification/cca-spark.html
