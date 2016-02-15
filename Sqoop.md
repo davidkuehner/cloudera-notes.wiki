@@ -1,47 +1,47 @@
-##### Goals:
+# Goals:
 - Import data from a MySQL database into HDFS using Sqoop
 - Export data to a MySQL database from HDFS using Sqoop
 - Change the delimiter and file format of data during import using Sqooop
 
-##### Resources:
+# Resources:
 http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGuide.html
 
 
-##### General:
-Syntax:
+# General:
+## Syntax:
 
     $ sqoop tool-name [tool-arguments]
 
-Help:
+## Help:
 
     $ sqoop help
     $ sqoop help (tool-name)
 
-MySQL connection:
+## MySQL connection:
 
     $ sqoop list-tables \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser \
         --password passwd
 
-##### Import data from a MySQL database into HDFS
+# Import data from a MySQL database into HDFS
 
-Import all tables:
+## Import all tables:
 
     $ sqoop import-all-tables \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
-Import a specific table:
+## Import a specific table:
 
     $ sqoop import \
         --table bar \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
-###### Usefull parameters:
+##  Usefull parameters:
 
-**Incremental lastmodified: **
+### Incremental lastmodified:
 Import only new and modified record based on a timestamp in a specified column.
 
     --incremental lastmodified \
@@ -49,42 +49,44 @@ Import only new and modified record based on a timestamp in a specified column.
     --last-value '2015-09-30 16:00:00'
 
 
-**Incremental append: **
+### Incremental append:
 Import only new records based on the value of the last record in a specified column 
 
     --incremental append \
     --check-column id \
     --last-value 9478306
 
-**Import only specified columns from table:**
+### Import only specified columns from table:
 
     --columns "id,number,prefix"
 
-**Where clause:**
+### Where clause:
 
     --where "prefix='+41'"
 
-##### Export data to a MySQL database from HDFS
-##### Change the delimiter and file format of data during import
-###### Delimiter
+# Export data to a MySQL database from HDFS
+
+# Change the delimiter and file format of data during import
+
+## Delimiter
 
     --fields-terminated-by "\t"
 
-###### File format
+## File format
 
-Imports data to Avro data files:
+### Imports data to Avro data files:
 
     --as-avrodatafile
 
-Imports data to Parquet files:
+### Imports data to Parquet files:
 
     --as-parquetfile
 
-Imports data to SequenceFiles:
+### Imports data to SequenceFiles:
 
     --as-sequencefile
 
-Imports data as plain text (default):
+### Imports data as plain text (default):
 
     --as-textfile
 
