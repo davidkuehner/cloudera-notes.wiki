@@ -25,6 +25,8 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/flume-ng-1.5.0-cdh5.3.2/
     myAgent.sinks.mySink.path = /data/logs
     myAgent.sinks.mySink.channels = myChannel
 
+Save this in a file. For example: example.config
+
 ## Start agent
 
     $ flume-ng agent \
