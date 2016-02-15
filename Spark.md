@@ -26,7 +26,7 @@ scala> sc.appName
 ```
 
 ### Spark Application Python
-Python:
+Template:
 ```python
 from pyspark import SparkContext
 if __name__ == "__main__":
@@ -34,17 +34,29 @@ if __name__ == "__main__":
   <...>
   sc.stop()
 ```
-Scala:
+Running:
+    spark-submit example.py args
+
+### Spark Application Scala
+Template:
 ```scala
 import org.apache.spark.SparkContext
 import org.apache.spark.SparkContext._
 object ClassName {
   def main(args: Array[String]) {
-  val sc = new SparkContext()
-  <...>
-  sc.stop()
+    val sc = new SparkContext()
+    <...>
+    sc.stop()
   }
 }
 ```
+Running:
+    spark-submit --class ClassName JarFile.jar args
+
+### Spark Application running environment
+Local:
+    --master local[n]
+Cluster:
+    --master yarn-cluster
 
 # 1. Load data from HDFS and store results back to HDFS
