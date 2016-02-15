@@ -32,12 +32,37 @@ Import all tables:
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
-Import specific tables:
+Import a specific table:
 
-    $ sqoop import-all-tables \
+    $ sqoop import \
+        --table bar \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
+###### Usefull parameters:
+
+**Incremental lastmodified: **
+Import only new and modified record based on a timestamp in a specified column.
+
+    --incremental lastmodified \
+    --check-column last_modification_column_name \
+    --last-value '2015-09-30 16:00:00'
+
+
+**Incremental append: **
+Import only new records based on the value of the last record in a specified column 
+
+    --incremental append \
+    --check-column id \
+    --last-value 9478306
+
+**Import only specified columns from table:**
+
+    --columns "id,number,prefix"
+
+**Where clause:**
+
+    --where "prefix='+41'"
 
 ##### Export data to a MySQL database from HDFS
 ##### Change the delimiter and file format of data during import
