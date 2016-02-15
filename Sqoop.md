@@ -1,4 +1,4 @@
-# Goals
+# Exam goals
 1. Import data from a MySQL database into HDFS using Sqoop
 2. Export data to a MySQL database from HDFS using Sqoop
 3. Change the delimiter and file format of data during import using Sqooop
