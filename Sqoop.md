@@ -1,7 +1,7 @@
 # Goals:
-- Import data from a MySQL database into HDFS using Sqoop
-- Export data to a MySQL database from HDFS using Sqoop
-- Change the delimiter and file format of data during import using Sqooop
+1. Import data from a MySQL database into HDFS using Sqoop
+2. Export data to a MySQL database from HDFS using Sqoop
+3. Change the delimiter and file format of data during import using Sqooop
 
 # Resources:
 http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGuide.html
@@ -24,7 +24,7 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
         --username dbuser \
         --password passwd
 
-# Import data from a MySQL database into HDFS
+# 1. Import data from a MySQL database into HDFS
 
 ## Import all tables:
 
