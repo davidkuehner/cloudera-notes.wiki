@@ -1,4 +1,4 @@
-# Goals
+# Exam goals
 1. Load data into and out of HDFS using the Hadoop File System (FS) commands
 
 # Documentation
