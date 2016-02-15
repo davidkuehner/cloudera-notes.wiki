@@ -13,8 +13,8 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/flume-ng-1.5.0-cdh5.3.2/
 3. channel
 
 ## Source
+A non exhaustive list of sources with minimal additional required properties.
 
-### Types
 #### avro
 Listens on Avro port and receives events from external Avro client streams.
 Additional properties:
@@ -67,6 +67,74 @@ Additional properties:
     myAgent.sources.mySource.type = netcat
     myAgent.sources.mySource.bind = 0.0.0.0
     myAgent.sources.mySource.port = 6666
+
+## Sink
+A non exhaustive list of sinks with minimal additional required properties.
+
+#### hdfs
+This sink writes events into the HDFS. Consult the documentation !
+Additional properties:
+
+    myAgent.sinks.mySink.type = hdfs
+    myAgent.sinks.mySink.hdfs.path = /flume/events/%y-%m-%d/%H%M/%S
+
+#### logger
+Logs event at INFO level.
+Additional properties:
+
+    myAgent.sinks.mySink.type = logger
+
+#### avro
+Flume events sent to this sink are turned into Avro events and sent to the configured hostname / port pair.
+Additional properties:
+
+    myAgent.sinks.mySink.type = avro
+    myAgent.sinks.mySink.hostname = 10.10.10.10
+    myAgent.sinks.mySink.port = 4545
+
+#### irc
+The IRC sink takes messages from attached channel and relays those to configured IRC destinations.
+Additional properties:
+
+    myAgent.sinks.mySink.type = irc
+    myAgent.sinks.mySink.hostname = irc.yourdomain.com
+    myAgent.sinks.mySink.nick = flume
+    myAgent.sinks.mySink.chan = #flume
+
+#### null
+Discards all events it receives from the channel. 
+Additional properties:
+
+    myAgent.sinks.mySink.type = null
+
+#### hBaseSink
+This sink writes data to HBase. Consult the documentation !
+Additional properties:
+
+    myAgent.sinks.mySink.type = hbase
+    myAgent.sinks.mySink.table = foo_table
+    myAgent.sinks.mySink.columnFamily = bar_cf
+
+## Channel
+A non exhaustive list of channels with minimal additional required properties.
+
+#### Memory
+The events are stored in an in-memory queue with configurable max size. It’s ideal for flows that need higher throughput and are prepared to lose the staged data in the event of a agent failures.
+Additional properties:
+
+    myAgent.channels.myChannel.type = memory
+
+#### JDBC
+The events are stored in a persistent storage that’s backed by a database.
+Additional properties:
+
+    myAgent.channels.myChannel.type = jdbc
+
+#### File
+The events are stored in on the local disc in files.
+Additional properties:
+
+    myAgent.channels.myChannel.type = file
 
 # 1. Ingest real-time and near-real time streaming data
 
