@@ -62,8 +62,8 @@ Additional properties:
 
 #### netcat
 A netcat-like source that listens on a given port and turns each line of text into an event. Acts like nc -k -l [host] [port].
-
 Additional properties:
+
     myAgent.sources.mySource.type = netcat
     myAgent.sources.mySource.bind = 0.0.0.0
     myAgent.sources.mySource.port = 6666
