@@ -37,7 +37,7 @@ Takes path uri's as argument and creates directories.
 
 Options:
 
-    The -p option behavior is much like Unix mkdir -p, creating parent directories along the path.
+The -p option behavior is much like Unix mkdir -p, creating parent directories along the path.
 
 Example:
 
