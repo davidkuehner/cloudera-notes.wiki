@@ -25,4 +25,26 @@ Scala:
 scala> sc.appName
 ```
 
+### Spark Application Python
+Python:
+```python
+from pyspark import SparkContext
+if __name__ == "__main__":
+  sc = SparkContext()
+  <...>
+  sc.stop()
+```
+Scala:
+```scala
+import org.apache.spark.SparkContext
+import org.apache.spark.SparkContext._
+object ClassName {
+  def main(args: Array[String]) {
+  val sc = new SparkContext()
+  <...>
+  sc.stop()
+  }
+}
+```
+
 # 1. Load data from HDFS and store results back to HDFS
