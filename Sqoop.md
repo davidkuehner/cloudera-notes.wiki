@@ -44,14 +44,14 @@ Stored by default as comma-­delimited files
 
 warehouse-dir specifies a different base directory. Default is user home.
 
-##  Usefull parameters:
+##  Useful parameters:
 
 ### Incremental lastmodified:
 Import only new and modified record based on a timestamp in a specified column.
 
     --incremental lastmodified \
     --check-column last_modification_column_name \
-    --last-value '2015-09-30 16:00:00'
+    --last-value '2015-10-21 16:29:00'
 
 
 ### Incremental append:
@@ -59,7 +59,7 @@ Import only new records based on the value of the last record in a specified col
 
     --incremental append \
     --check-column id \
-    --last-value 9478306
+    --last-value 8648
 
 ### Import only specified columns from table:
 
@@ -76,6 +76,14 @@ Import only new records based on the value of the last record in a specified col
         --export-dir /bar/hdfs/data/location \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
+
+## Useful parameters:
+
+### Update mode
+MySQL will try to insert new row and if the insertion fails with duplicate unique key error it will update appropriate row instead.
+
+    --update-mode allowinsert
+
 
 # 3. Change the delimiter and file format of data during import
 
