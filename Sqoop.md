@@ -32,6 +32,8 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
+Stored by default as comma-­delimited files
+
 ## Import a specific table:
 
     $ sqoop import \
