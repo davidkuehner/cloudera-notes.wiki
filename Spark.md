@@ -16,6 +16,13 @@ Spark can be used either from Spark Shells (spark-shell for scala or pyspark for
 The Spark context is given by the Spark Shell
 
     Spark context available as sc.
-
+Python:
+```python
+>>> sc.appName
+```
+Scala:
+```scala
+scala> sc.appName
+```
 
 # 1. Load data from HDFS and store results back to HDFS
