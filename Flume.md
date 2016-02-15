@@ -1,7 +1,7 @@
 # Exam goals
 1. Ingest real-time and near-real time streaming data into HDFS using Flume
 
-# Documentation:
+# Documentation
 http://archive-primary.cloudera.com/cdh5/cdh/5/flume-ng-1.5.0-cdh5.3.2/
 
 # General
