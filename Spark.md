@@ -54,9 +54,24 @@ Running:
     spark-submit --class ClassName JarFile.jar args
 
 ### Spark Application running environment
+
 Local:
+
     --master local[n]
+
 Cluster:
+
     --master yarn-cluster
 
 # 1. Load data from HDFS and store results back to HDFS
+
+Python:
+```python
+file = sc.textFile("/path/on/hdfs/source.txt")
+file.saveAsTextFile("/path/on/hdfs/destination/")
+```
+Scala:
+```scala
+var file = sc.textFile("/path/on/hdfs/source.txt")
+file.saveAsTextFile("/path/on/hdfs/destination/")
+```
