@@ -75,3 +75,19 @@ Scala:
 var file = sc.textFile("/path/on/hdfs/source.txt")
 file.saveAsTextFile("/path/on/hdfs/destination/")
 ```
+
+# 2. Join disparate datasets together
+Datasets must be Pair-RDDs
+
+Python:
+```python
+source1 = sc.textFile("/path/on/hdfs/source1.txt")
+source2 = sc.textFile("/path/on/hdfs/source2.txt")
+source1.join(source2)
+```
+Scala:
+```scala
+var source1 = sc.textFile("/path/on/hdfs/source1.txt")
+var source2 = sc.textFile("/path/on/hdfs/source2.txt")
+var source1.join(source2)
+```
