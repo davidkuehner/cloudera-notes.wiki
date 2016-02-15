@@ -52,6 +52,7 @@ Imports data to Avro data files:
     --as-avrodatafile
 
 Imports data to Parquet files:
+
     --as-parquetfile
 
 Imports data to SequenceFiles:
