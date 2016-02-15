@@ -36,8 +36,11 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
 
     $ sqoop import \
         --table bar \
+        --warehouse-dir /foo \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
+
+warehouse-dir specifies a different base directory. Default is user home.
 
 ##  Usefull parameters:
 
