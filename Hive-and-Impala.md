@@ -110,7 +110,7 @@ CREATE TABLE users (
   id    INT,
   value STRING
 )
-PARTITIONED BY (attr STRING);
+PARTITIONED BY (dt STRING, country STRING);
 ```
 
 # 5. Evolve an Avro schema by changing JSON files
