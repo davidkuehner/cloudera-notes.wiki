@@ -35,6 +35,7 @@ if __name__ == "__main__":
   sc.stop()
 ```
 Running:
+
     spark-submit example.py args
 
 ### Spark Application Scala
@@ -51,6 +52,7 @@ object ClassName {
 }
 ```
 Running:
+
     spark-submit --class ClassName JarFile.jar args
 
 ### Spark Application running environment
@@ -62,6 +64,9 @@ Local:
 Cluster:
 
     --master yarn-cluster
+
+### GENERAL TODO
+more theoretical things and tips
 
 # 1. Load data from HDFS and store results back to HDFS
 
@@ -91,3 +96,7 @@ var source1 = sc.textFile("/path/on/hdfs/source1.txt")
 var source2 = sc.textFile("/path/on/hdfs/source2.txt")
 var sources = source1.join(source2)
 ```
+
+# 3. Calculate aggregate statistics
+Dataset must be For Double-RDD:
+		mean, sum, variance, stdev
