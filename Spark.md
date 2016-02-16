@@ -99,6 +99,38 @@ Each element can be converted to a Double value. This form allows many mathemati
     (numeric)
     (numeric)
 
+### Collect data from RDD
+Those RDD operations are called Actions
+Python and Scala:
+```python
+rdd.collect()
+rdd.count()
+rdd.countByKey() 
+rdd.first()
+rdd.take(n)
+rdd.saveAsTextFile(path)
+rdd.foreach(f)
+```
+
+Python:
+```python
+rdd.map(lambda (key,(pair1,pair2)): (key,pair1))
+```
+Scala:
+```scala
+rdd.map{case (key,(pair1,pair2)) => (key,pair1)}
+```
+
+### Pattern Matching with map
+Python:
+```python
+rdd.map(lambda (key,(pair1,pair2)): (key,pair1))
+```
+Scala:
+```scala
+rdd.map{case (key,(pair1,pair2)) => (key,pair1)}
+```
+
 # 1. Load data from HDFS and store results back to HDFS
 
 Python:
@@ -123,13 +155,27 @@ Python:
 ```python
 source1 = sc.textFile("/path/on/hdfs/source1.txt")
 source2 = sc.textFile("/path/on/hdfs/source2.txt")
-sources = source1.join(source2)
+substractedSources = source1.substract(source2)
+intersectedSources = source1.intersection(source2)
+unitedSources = source1.union(source2) /* (V).union(W) = (V)+(W)  /!\ can introduce duplicates */ 
+zippedSources = source1.zip(source2) /* (V).zip(W) = (V1,W1),(V2,W2),... */
+
+source1Pair = source1.keyBy(line => line.split(" ")[0])
+source2Pair = source2.keyBy(line => line.split(" ")[0])
+joinedSources = source1Pair.join(source2Pair) /* (K,V).join(K,W) = (K,(V,W)) */
 ```
 Scala:
 ```scala
 var source1 = sc.textFile("/path/on/hdfs/source1.txt")
 var source2 = sc.textFile("/path/on/hdfs/source2.txt")
-var sources = source1.join(source2)
+var substractedSources = source1.substract(source2)
+var intersectedSources = source1.intersection(source2)
+var unitedSources = source1.union(source2) /* (V).union(W) = (V)+(W)   /!\ can introduce duplicates  */
+var zippedSources = source1.zip(source2) /* (V).zip(W) = (V1,W1),(V2,W2),... */
+
+var source1Pair = source1.keyBy(line => line.split(" ")(0))
+var source2Pair = source2.keyBy(line => line.split(" ")(0))
+var joinedSources = source1Pair.join(source2Pair) /* (K,V).join(K,W) = (K,(V,W)) */
 ```
 
 # 3. Calculate aggregate statistics
