@@ -74,11 +74,15 @@ Python:
 ```python
 file = sc.textFile("/path/on/hdfs/source.txt")
 file.saveAsTextFile("/path/on/hdfs/destination/")
+
+files = sc.wholeTextFiles("/path/on/hdfs/folder/")
 ```
 Scala:
 ```scala
 var file = sc.textFile("/path/on/hdfs/source.txt")
 file.saveAsTextFile("/path/on/hdfs/destination/")
+
+var files = sc.wholeTextFiles("/path/on/hdfs/folder/")
 ```
 
 # 2. Join disparate datasets together
@@ -115,3 +119,15 @@ rdd.sum()
 rdd.variance()
 rdd.stdev()
 ```
+
+# 4. Filter data into a smaller dataset using Spark
+
+Python and Scala:
+```python
+rdd.filter(f)
+rdd.distinct()
+rdd.first()
+rdd.top(n)
+```
+
+# 5. Write a query that produces ranked or sorted data using Spark
