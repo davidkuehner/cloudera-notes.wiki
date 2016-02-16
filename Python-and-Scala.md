@@ -33,6 +33,28 @@ def myFunction(s: String): String = {
 rdd.map(myFunction)
 ```
 
+##### String
+
+Python:
+```
+s.upper()
+```
+
+Scala:
+```
+var s = "Hello"
+
+s.contains("He")
+s.compareTo("Hello")
+s.length()
+s.split("l")
+s.startsWith("H")
+s.endsWith("o")
+s.toUpperCase()
+s.toLowerCase()
+s.trim()
+```
+
 ##### Tuple
 Python:
 ```
@@ -55,5 +77,3 @@ pairRddUp.foreach(println)
 ```
 
 ##### Array
-
-##### String
