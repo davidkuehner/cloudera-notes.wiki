@@ -65,8 +65,15 @@ Cluster:
 
     --master yarn-cluster
 
-### GENERAL TODO
-more theoretical things and tips
+### Pair-RDDs
+
+    (key, value)
+    (key, value)
+    (key, value)
+
+#### Create Pair-RDDs
+
+    
 
 # 1. Load data from HDFS and store results back to HDFS
 
@@ -87,10 +94,6 @@ var files = sc.wholeTextFiles("/path/on/hdfs/folder/")
 
 # 2. Join disparate datasets together
 Datasets must be Pair-RDDs
-
-    (key, value)
-    (key, value)
-    (key, value)
 
 Python:
 ```python
@@ -131,3 +134,8 @@ rdd.top(n)
 ```
 
 # 5. Write a query that produces ranked or sorted data using Spark
+Python and Scala:
+```python
+rdd.sortBy(f,asc: Boolean)
+rdd.sortByKey(asc: Boolean)
+```
