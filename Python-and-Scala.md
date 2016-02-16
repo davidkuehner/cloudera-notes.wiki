@@ -82,3 +82,19 @@ pairRddUp.foreach(println)
 ```
 
 ##### Array
+Python:
+```
+array = ["apples", "oranges", "pears"]
+print array[0]
+"apples" in array
+for elem in array:
+  print elem
+```
+
+Scala:
+```
+val array: List[String] = List("apples", "oranges", "pears")
+print array(0)
+array contains "oranges"
+array.foreach(println)
+```
