@@ -157,12 +157,12 @@ source1 = sc.textFile("/path/on/hdfs/source1.txt")
 source2 = sc.textFile("/path/on/hdfs/source2.txt")
 substractedSources = source1.substract(source2)
 intersectedSources = source1.intersection(source2)
-unitedSources = source1.union(source2) /* (V).union(W) = (V)+(W)  /!\ can introduce duplicates */ 
-zippedSources = source1.zip(source2) /* (V).zip(W) = (V1,W1),(V2,W2),... */
+unitedSources = source1.union(source2) # (V).union(W) = (V)+(W)  /!\ can introduce duplicates
+zippedSources = source1.zip(source2) # (V).zip(W) = (V1,W1),(V2,W2),...
 
 source1Pair = source1.keyBy(line => line.split(" ")[0])
 source2Pair = source2.keyBy(line => line.split(" ")[0])
-joinedSources = source1Pair.join(source2Pair) /* (K,V).join(K,W) = (K,(V,W)) */
+joinedSources = source1Pair.join(source2Pair) # (K,V).join(K,W) = (K,(V,W))
 ```
 Scala:
 ```scala
