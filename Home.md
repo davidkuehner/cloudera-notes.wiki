@@ -20,5 +20,11 @@ The skills to transfer data between external systems and your cluster. This incl
 - Write a query that produces ranked or sorted data using Spark
 
 # Data analysis
+### [Hive & Impala](Hive and Impala)
+- Read and/or create a table in the Hive metastore in a given schema
+- Extract an Avro schema from a set of datafiles using avro-tools
+- Create a table in the Hive metastore using the Avro file format and an external schema file
+- Improve query performance by creating partitioned tables in the Hive metastore
+- Evolve an Avro schema by changing JSON files
 
 Source : https://www.cloudera.com/training/certification/cca-spark.html
