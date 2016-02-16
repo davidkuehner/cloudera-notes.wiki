@@ -20,7 +20,7 @@ CREATE TABLE users (
   id    INT,
   name  STRING,
   ship  STRING
-)
+);
 ```
 # 2. Extract an Avro schema from a set of datafiles using avro-tools
 ```cmd
@@ -46,5 +46,52 @@ $ java -jar ~/avro-tools-1.7.4.jar getschema user.avro
 ```
 
 # 3. Create a table in the Hive metastore using the Avro file format and an external schema file
+Impala inline spec:
+```sql
+CREATE TABLE users (
+  id    INT,
+  value STRING
+)
+STORED AS AVRO
+TBLPROPERTIES (
+    'avro.schema.literal'='{
+        "name": "my_user_record",
+        "type": "record",
+        "fields": [
+            {"name":"id", "type":"int"},
+            {"name":"value", "type":["null","string"]}
+        ]
+    }'
+);
+```
+Impala external spec:
+```sql
+CREATE TABLE users (
+  id    INT,
+  value STRING
+)
+STORED AS AVRO
+TBLPROPERTIES (
+    'avro.schema.url'='hdfs://localhost:8020/avro_schemas/users.json'
+);
+```
+Hive inline spec:
+```sql
+CREATE TABLE users
+  ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.avro.AvroSerDe'
+  STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AVROContainerInputFormat'
+  OUTPUTFORMAT 'org.apache.hadoop.hiev.ql.io.avro.AvroContainerOutputFormat'
+TBLPROPERTIES (
+    'avro.schema.literal'='{
+        "name": "my_user_record",
+        "type": "record",
+        "fields": [
+            {"name":"id", "type":"int"},
+            {"name":"value", "type":["null","string"]}
+        ]
+    }'
+);
+```
+
 # 4. Improve query performance by creating partitioned tables in the Hive metastore
 # 5. Evolve an Avro schema by changing JSON files
