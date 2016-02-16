@@ -66,14 +66,38 @@ Cluster:
     --master yarn-cluster
 
 ### Pair-RDDs
+Each element has the form key,value.
+If the key is sortable through an implicite conversion it becomes an Ordered-RDD.
 
     (key, value)
     (key, value)
     (key, value)
 
-#### Create Pair-RDDs
+##### Create Pair-RDDs
 
-    
+Python:
+```python
+pairRdd = rdd.map(lambda line: (line.split(" ")[0], line))
+# or equivalent
+pairRdd = rdd.keyBy(lambda line: line.split(" ")[0])
+# prepare word count
+pairRdd = rdd.flatMap(lambda line: line.split(" ")).map(lambda word: (word, 1))
+```
+Scala:
+```scala
+var pairRdd = rdd.map(line => (line.split(" ")(0), line))
+/* or equivalent */
+var pairRdd = rdd.keyBy(line => line.split(" ")(0))
+/* prepare word count */
+var pairRdd = rdd.flatMap(line => line.split(" ")).map(word => (word,1))
+```
+
+### Double-RDDs
+Each element can be converted to a Double value. This form allows many mathematical operations like mean, sum, histogram, variance, ...
+
+    (numeric)
+    (numeric)
+    (numeric)
 
 # 1. Load data from HDFS and store results back to HDFS
 
@@ -110,10 +134,6 @@ var sources = source1.join(source2)
 
 # 3. Calculate aggregate statistics
 Dataset must be Double-RDDs
-
-    (numeric)
-    (numeric)
-    (numeric)
 	
 Python and Scala:
 ```scala	
