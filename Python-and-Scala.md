@@ -18,7 +18,6 @@ rdd.map(_.upper())
 Python:
 ```
 def myFunction(s):
-  # Do things here
   t = s
   return t
 
@@ -33,3 +32,28 @@ def myFunction(s: String): String = {
 }
 rdd.map(myFunction)
 ```
+
+##### Tuple
+Python:
+```
+pairRdd = sc.wholeTextFiles("/path/on/hdfs/")
+pairRddUp = pairRdd.map(lambda pair: (pair[0].upper(),pair[0].upper()))
+# or equivalent
+pairRddUp = pairRdd.map(lambda (path, content): (path.upper(),content.upper()))
+for p in pairRddUp.collect():
+   print p[0]
+   print p[1]
+```
+
+Scala:
+```
+var pairRdd = sc.wholeTextFiles("/path/on/hdfs/")
+var pairRddUp = pairRdd.map(pair => (pair._1.toUpperCase(), pair._2.toUpperCase()))
+/* or equivalent */
+var pairRddUp = pairRdd.map{case (path,content) => (path.toUpperCase(), content.toUpperCase())}
+pairRddUp.foreach(println)
+```
+
+##### Array
+
+##### String
