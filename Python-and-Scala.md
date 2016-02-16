@@ -37,6 +37,12 @@ rdd.map(myFunction)
 
 Python:
 ```
+s = "Hello"
+
+"He" in s
+len(s)
+s.split("l")
+s.lower()
 s.upper()
 ```
 
@@ -45,7 +51,6 @@ Scala:
 var s = "Hello"
 
 s.contains("He")
-s.compareTo("Hello")
 s.length()
 s.split("l")
 s.startsWith("H")
@@ -59,7 +64,7 @@ s.trim()
 Python:
 ```
 pairRdd = sc.wholeTextFiles("/path/on/hdfs/")
-pairRddUp = pairRdd.map(lambda pair: (pair[0].upper(),pair[0].upper()))
+pairRddUp = pairRdd.map(lambda pair: (pair[0].upper(),pair[1].upper()))
 # or equivalent
 pairRddUp = pairRdd.map(lambda (path, content): (path.upper(),content.upper()))
 for p in pairRddUp.collect():
