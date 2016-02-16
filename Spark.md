@@ -84,6 +84,10 @@ file.saveAsTextFile("/path/on/hdfs/destination/")
 # 2. Join disparate datasets together
 Datasets must be Pair-RDDs
 
+    (key, value)
+    (key, value)
+    (key, value)
+
 Python:
 ```python
 source1 = sc.textFile("/path/on/hdfs/source1.txt")
@@ -98,5 +102,16 @@ var sources = source1.join(source2)
 ```
 
 # 3. Calculate aggregate statistics
-Dataset must be For Double-RDD:
-		mean, sum, variance, stdev
+Dataset must be Double-RDDs
+
+    (numeric)
+    (numeric)
+    (numeric)
+	
+Python and Scala:
+```scala	
+rdd.mean()
+rdd.sum()
+rdd.variance()
+rdd.stdev()
+```
