@@ -9,7 +9,16 @@
 # Documentation
 http://hive.apache.org/
 
-# Read and/or create a table in the Hive metastore
+# 1. Read and/or create a table in the Hive metastore
+##### Read
 ```sql
 SELECT id, name FROM users WHERE name = 'Wash' LIMIT 10;
+```
+##### Create table
+```sql
+CREATE TABLE users (
+ id    INT,
+ name  STRING,
+ ship  STRING
+)
 ```
