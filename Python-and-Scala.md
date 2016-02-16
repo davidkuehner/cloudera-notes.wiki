@@ -28,7 +28,7 @@ Scala:
 ```
 def myFunction(s: String): String = {
   var t = s
-  t
+  return t
 }
 rdd.map(myFunction)
 ```
