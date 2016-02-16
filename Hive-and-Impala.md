@@ -105,4 +105,23 @@ TBLPROPERTIES (
 ```
 
 # 4. Improve query performance by creating partitioned tables in the Hive metastore
+```sql
+CREATE TABLE users (
+  id    INT,
+  value STRING
+)
+PARTITIONED BY (attr STRING);
+```
+
 # 5. Evolve an Avro schema by changing JSON files
+```json
+{
+  "type": "record", 
+  "name": "LongList",
+  "aliases": ["LinkedLongs"],                      // old name for this
+  "fields" : [
+    {"name": "value", "type": "long"},             // each element has a long
+    {"name": "next", "type": ["null", "LongList"]} // optional next element
+  ]
+}
+```
