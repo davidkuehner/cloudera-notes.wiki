@@ -17,8 +17,34 @@ SELECT id, name FROM users WHERE name = 'Wash' LIMIT 10;
 ##### Create table
 ```sql
 CREATE TABLE users (
- id    INT,
- name  STRING,
- ship  STRING
+  id    INT,
+  name  STRING,
+  ship  STRING
 )
 ```
+# 2. Extract an Avro schema from a set of datafiles using avro-tools
+```cmd
+$ java -jar ~/avro-tools-1.7.4.jar
+Available tools:
+      compile  Generates Java code for the given schema.
+     fromjson  Reads JSON records and writes an Avro data file.
+     fromtext  Imports a text file into an avro data file.
+      getmeta  Prints out the metadata of an Avro data file.
+    getschema  Prints out schema of an Avro data file.
+       tojson  Dumps an Avro data file as JSON, one record per line.
+       totext  Converts an Avro data file to a text file.
+```
+
+Ideas:
+```cmd
+$ java -jar ~/avro-tools-1.7.4.jar fromjson user.json
+$ java -jar ~/avro-tools-1.7.4.jar getschema user.avro
+```
+```cmd
+$ java -jar ~/avro-tools-1.7.4.jar fromtext  user.json
+$ java -jar ~/avro-tools-1.7.4.jar getschema user.avro
+```
+
+# 3. Create a table in the Hive metastore using the Avro file format and an external schema file
+# 4. Improve query performance by creating partitioned tables in the Hive metastore
+# 5. Evolve an Avro schema by changing JSON files
