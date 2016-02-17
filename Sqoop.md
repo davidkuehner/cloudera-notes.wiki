@@ -38,7 +38,7 @@ Stored by default as comma-­delimited files
 
     $ sqoop import \
         --table bar \
-        --warehouse-dir /foo \
+        --target-dir /foo/bar \
         --connect jdbc:mysql://dbhost/foo \
         --username dbuser --password passwd
 
