@@ -35,15 +35,11 @@ Available tools:
        totext  Converts an Avro data file to a text file.
 ```
 
-Ideas:
+Idea, if datafiles is avrodata:
 ```cmd
-$ java -jar ~/avro-tools-1.7.4.jar fromjson user.json
-$ java -jar ~/avro-tools-1.7.4.jar getschema user.avro
+$ java -jar ~/avro-tools-1.7.4.jar getschema datafile.avro > datafile.avsc
 ```
-```cmd
-$ java -jar ~/avro-tools-1.7.4.jar fromtext  user.json
-$ java -jar ~/avro-tools-1.7.4.jar getschema user.avro
-```
+
 
 # 3. Create a table in the Hive metastore using the Avro file format and an external schema file
 Impala inline spec:
