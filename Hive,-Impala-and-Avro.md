@@ -68,7 +68,7 @@ CREATE TABLE users (
 )
 STORED AS AVRO
 TBLPROPERTIES (
-    'avro.schema.url'='hdfs://localhost:8020/avro_schemas/users.json'
+    'avro.schema.url'='hdfs://localhost:8020/avro_schemas/users.avsc'
 );
 ```
 Hive inline spec:
