@@ -20,7 +20,7 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
 ## MySQL connection:
 
     $ sqoop list-tables \
-        --connect jdbc:mysql://dbhost/foo \
+        --connect jdbc:mysql://dbhost:3306/foo \
         --username dbuser \
         --password passwd
 
