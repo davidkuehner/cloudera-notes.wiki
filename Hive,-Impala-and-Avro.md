@@ -32,9 +32,8 @@ Available tools:
 ```
 
 Idea, if datafiles is avrodata:
-```cmd
-$ java -jar ~/avro-tools-1.7.4.jar getschema datafile.avro > datafile.avsc
-```
+
+    $ avro-tools getschema datafile.avro > datafile.avsc
 
 
 # 3. Create a table in the Hive metastore using the Avro file format and an external schema file
