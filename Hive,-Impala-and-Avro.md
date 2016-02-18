@@ -106,13 +106,13 @@ PARTITIONED BY (dt STRING, country STRING);
 
 # 5. Evolve an Avro schema by changing JSON files
 ```json
-{
-  "type": "record", 
-  "name": "LongList",
-  "aliases": ["LinkedLongs"],                      // old name for this
-  "fields" : [
-    {"name": "value", "type": "long"},             // each element has a long
-    {"name": "next", "type": ["null", "LongList"]} // optional next element
+  "namespace" : "ch.kuehner.avro",
+  "name" : "User",
+  "type" : "record",
+  "fields" : [ 
+      { "name" : "username", "type" : "string" }, 
+      { "name" : "number", "type" : "int" }, 
+      { "name" : "color", "type" : ["null", "string"] } 
   ]
 }
 ```
