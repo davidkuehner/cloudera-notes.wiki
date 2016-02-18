@@ -24,6 +24,21 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
         --username dbuser \
         --password passwd
 
+#### MySQL server
+
+Login:
+
+    $ mysql -u dbuser -p
+
+List databases:
+
+    $ show databases;
+
+List tables:
+
+    $ use dbname;
+    $ show tables;
+
 # 1. Import data from a MySQL database
 
 ## Import all tables:
