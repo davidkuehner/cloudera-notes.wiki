@@ -112,15 +112,6 @@ rdd.saveAsTextFile(path)
 rdd.foreach(f)
 ```
 
-Python:
-```python
-rdd.map(lambda (key,(pair1,pair2)): (key,pair1))
-```
-Scala:
-```scala
-rdd.map{case (key,(pair1,pair2)) => (key,pair1)}
-```
-
 ### Pattern Matching with map
 Python:
 ```python
