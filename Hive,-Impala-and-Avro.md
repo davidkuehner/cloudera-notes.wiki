@@ -24,7 +24,7 @@ CREATE TABLE users (
 ```
 # 2. Extract an Avro schema from a set of datafiles using avro-tools
 ```cmd
-$ java -jar ~/avro-tools-1.7.4.jar
+$ avro-tools
 Available tools:
     <...>
     getschema  Prints out schema of an Avro data file.
