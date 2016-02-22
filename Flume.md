@@ -141,18 +141,18 @@ Additional properties:
 ## Configuration
 
     myAgent.sources = mySource
-    myAgent.sinks = mySink
     myAgent.channels = myChannel
-    
-    myAgent.channels.myChannel.type = memory
+    myAgent.sinks = mySink
     
     myAgent.sources.mySource.type = spooldir
     myAgent.sources.mySource.spoolDir = /var/data/incoming
     myAgent.sources.mySource.channels = myChannel
+
+    myAgent.channels.myChannel.type = memory
     
     myAgent.sinks.mySink.type = hdfs
-    myAgent.sinks.mySink.path = /data/logs
-    myAgent.sinks.mySink.channels = myChannel
+    myAgent.sinks.mySink.hdfs.path = /data/logs
+    myAgent.sinks.mySink.channel = myChannel
 
 Save this in a file. For example: myAgent.conf
 
