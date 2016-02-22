@@ -20,7 +20,7 @@ http://archive-primary.cloudera.com/cdh5/cdh/5/sqoop-1.4.5-cdh5.3.2/SqoopUserGui
 ## MySQL connection:
 
     $ sqoop list-tables \
-        --connect jdbc:mysql://dbhost:3306/foo \
+        --connect jdbc:mysql://dbhost:3306/dbname \
         --username dbuser \
         --password passwd
 
@@ -44,7 +44,7 @@ List tables:
 ## Import all tables:
 
     $ sqoop import-all-tables \
-        --connect jdbc:mysql://dbhost/foo \
+        --connect jdbc:mysql://dbhost/dbname \
         --username dbuser --password passwd
 
 Stored by default as comma-­delimited files
@@ -52,12 +52,12 @@ Stored by default as comma-­delimited files
 ## Import a specific table:
 
     $ sqoop import \
-        --table bar \
+        --table tablename \
         --target-dir /foo/bar \
-        --connect jdbc:mysql://dbhost/foo \
+        --connect jdbc:mysql://dbhost/dbname \
         --username dbuser --password passwd
 
-warehouse-dir specifies a different base directory. Default is user home.
+target-dir specifies a different base directory. Default is user home.
 
 ##  Useful parameters:
 
@@ -87,9 +87,9 @@ Import only new records based on the value of the last record in a specified col
 # 2. Export data to a MySQL database
 
     $ sqoop export \
-        --table bar \
-        --export-dir /bar/hdfs/data/location \
-        --connect jdbc:mysql://dbhost/foo \
+        --table tablename\
+        --export-dir /hdfs/data/location \
+        --connect jdbc:mysql://dbhost/dbname\
         --username dbuser --password passwd
 
 ## Useful parameters:
