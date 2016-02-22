@@ -151,7 +151,8 @@ Additional properties:
     myAgent.channels.myChannel.type = memory
     
     myAgent.sinks.mySink.type = hdfs
-    myAgent.sinks.mySink.hdfs.path = /data/logs
+    myAgent.sinks.mySink.hdfs.path = hdfs:///data/logs
+    myAgent.sinks.mySink.hdfs.fileType = DataStream
     myAgent.sinks.mySink.channel = myChannel
 
 Save this in a file. For example: myAgent.conf
