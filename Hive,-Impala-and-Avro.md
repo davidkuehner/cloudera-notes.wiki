@@ -83,6 +83,21 @@ TBLPROPERTIES (
     }'
 );
 ```
+or
+```sql
+CREATE TABLE users
+  STORED AS AVRO
+TBLPROPERTIES (
+    'avro.schema.literal'='{
+        "name": "my_user_record",
+        "type": "record",
+        "fields": [
+            {"name":"id", "type":"int"},
+            {"name":"value", "type":["null","string"]}
+        ]
+    }'
+);
+```
 
 Hive external spec:
 ```sql
@@ -90,6 +105,14 @@ CREATE TABLE users
   ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.avro.AvroSerDe'
   STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerInputFormat'
   OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerOutputFormat'
+TBLPROPERTIES (
+    'avro.schema.url'='hdfs://localhost:8020/avro_schemas/users.json'
+);
+```
+or
+```sql
+CREATE TABLE users
+  STORED AS AVRO
 TBLPROPERTIES (
     'avro.schema.url'='hdfs://localhost:8020/avro_schemas/users.json'
 );
